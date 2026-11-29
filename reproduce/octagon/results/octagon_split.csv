@@ -1,0 +1,214 @@
+id,split
+diabetic\paciente36_mm3_superf.jpg,train
+diabetic\paciente16_mm3_prof.jpg,train
+diabetic\paciente63_mm3_prof.jpg,train
+diabetic\paciente46_mm3_superf.jpg,train
+diabetic\paciente15_mm3_superf.jpg,train
+diabetic\paciente29_mm3_prof.jpg,train
+diabetic\paciente25_mm3_superf.jpg,train
+diabetic\paciente19_mm3_prof.jpg,train
+diabetic\paciente38_mm3_superf.jpg,train
+diabetic\paciente34_mm3_superf.jpg,train
+diabetic\paciente6_mm3_prof.jpg,train
+diabetic\paciente37_mm3_superf.jpg,train
+diabetic\paciente48_mm3_superf.jpg,train
+diabetic\paciente45_mm3_prof.jpg,train
+diabetic\paciente20_mm3_superf.jpg,train
+diabetic\paciente39_mm3_superf.jpg,train
+diabetic\paciente24_mm3_superf.jpg,train
+diabetic\paciente9_mm3_superf.jpg,train
+diabetic\paciente47_mm3_prof.jpg,train
+diabetic\paciente49_mm3_superf.jpg,train
+diabetic\paciente51_mm3_superf.jpg,train
+diabetic\paciente32_mm3_superf.jpg,train
+diabetic\paciente41_mm3_prof.jpg,train
+diabetic\paciente2_mm3_superf.jpg,train
+diabetic\paciente58_mm3_superf.jpg,train
+diabetic\paciente43_mm6_superf.jpg,train
+diabetic\paciente3_mm6_superf.jpg,train
+diabetic\paciente8_mm6_prof.jpg,train
+diabetic\paciente11_mm6_superf.jpg,train
+diabetic\paciente1_mm6_superf.jpg,train
+diabetic\paciente7_mm6_superf.jpg,train
+diabetic\paciente52_mm6_superf.jpg,train
+diabetic\paciente59_mm6_prof.jpg,train
+diabetic\paciente57_mm6_superf.jpg,train
+diabetic\paciente53_mm6_prof.jpg,train
+diabetic\paciente35_mm6_superf.jpg,train
+diabetic\paciente66_mm6_superf.jpg,train
+diabetic\paciente23_mm6_superf.jpg,train
+diabetic\paciente31_mm6_superf.jpg,train
+diabetic\paciente65_mm6_superf.jpg,train
+diabetic\paciente33_mm6_superf.jpg,train
+diabetic\paciente30_mm6_prof.jpg,train
+diabetic\paciente61_mm6_prof.jpg,train
+diabetic\paciente21_mm6_prof.jpg,train
+diabetic\paciente69_mm6_superf.jpg,train
+diabetic\paciente60_mm6_prof.jpg,train
+diabetic\paciente26_mm6_prof.jpg,train
+diabetic\paciente68_mm6_prof.jpg,train
+health_labeled\40-49\1\ojo izquierdo\angio3prof.tif,train
+health_labeled\40-49\2\ojo derecho\angio3superf.tif,train
+health_labeled\10-19\1\ojo izquierdo\angio3prof.tif,train
+health_labeled\50-59\2\ojo derecho\angio3prof.tif,train
+health_labeled\30-39\1\ojo izquierdo\angio3superf.tif,train
+health_labeled\50-59\1\ojo izquierdo\angio3superf.tif,train
+health_labeled\50-59\1\ojo derecho\angio3prof.tif,train
+health_labeled\40-49\2\ojo derecho\angio3prof.tif,train
+health_labeled\30-39\2\ojo izquierdo\angio3superf.tif,train
+health_labeled\60-69\2\ojo derecho\angio3superf.tif,train
+health_labeled\20-29\2\ojo derecho\angio3prof.tif,train
+health_labeled\50-59\3\ojo derecho\angio3prof.tif,train
+health_labeled\60-69\1\ojo derecho\angio3superf.tif,train
+health_labeled\60-69\2\ojo derecho\angio3prof.tif,train
+health_labeled\20-29\1\ojo derecho\angio3prof.tif,train
+health_labeled\10-19\2\ojo derecho\angio3superf.tif,train
+health_labeled\20-29\1\ojo izquierdo\angio3prof.tif,train
+health_labeled\20-29\3\ojo izquierdo\angio3prof.tif,train
+health_labeled\20-29\1\ojo izquierdo\angio3superf.tif,train
+health_labeled\30-39\2\ojo derecho\angio3prof.tif,train
+health_labeled\10-19\3\ojo derecho\angio3superf.tif,train
+health_labeled\10-19\1\ojo derecho\angio3prof.tif,train
+health_labeled\10-19\3\ojo izquierdo\angio3superf.tif,train
+health_labeled\10-19\2\ojo izquierdo\angio3prof.tif,train
+health_labeled\10-19\2\ojo derecho\angio3prof.tif,train
+health_labeled\50-59\2\ojo derecho\angio3superf.tif,train
+health_labeled\40-49\1\ojo derecho\angio3superf.tif,train
+health_labeled\20-29\1\ojo derecho\angio3superf.tif,train
+health_labeled\60-69\3\ojo izquierdo\angio3prof.tif,train
+health_labeled\10-19\3\ojo derecho\angio3prof.tif,train
+health_labeled\50-59\1\ojo derecho\angio3superf.tif,train
+health_labeled\40-49\3\ojo derecho\angio3prof.tif,train
+health_labeled\40-49\2\ojo izquierdo\angio3superf.tif,train
+health_labeled\10-19\3\ojo izquierdo\angio3prof.tif,train
+health_labeled\50-59\2\ojo izquierdo\angio3superf.tif,train
+health_labeled\30-39\2\ojo derecho\angio3superf.tif,train
+health_labeled\50-59\3\ojo izquierdo\angio3prof.tif,train
+health_labeled\40-49\3\ojo derecho\angio3superf.tif,train
+health_labeled\60-69\1\ojo derecho\angio3prof.tif,train
+health_labeled\20-29\3\ojo derecho\angio3superf.tif,train
+health_labeled\40-49\1\ojo izquierdo\angio3superf.tif,train
+health_labeled\30-39\1\ojo derecho\angio3prof.tif,train
+health_labeled\30-39\3\ojo derecho\angio3superf.tif,train
+health_labeled\20-29\2\ojo izquierdo\angio3prof.tif,train
+health_labeled\60-69\1\ojo izquierdo\angio3superf.tif,train
+health_labeled\40-49\3\ojo izquierdo\angio3superf.tif,train
+health_labeled\30-39\1\ojo derecho\angio3superf.tif,train
+health_labeled\20-29\2\ojo derecho\angio3superf.tif,train
+health_labeled\40-49\3\ojo izquierdo\angio3prof.tif,train
+health_labeled\50-59\3\ojo izquierdo\angio3superf.tif,train
+health_labeled\30-39\2\ojo izquierdo\angio3prof.tif,train
+health_labeled\30-39\2\ojo izquierdo\angio6prof.tif,train
+health_labeled\30-39\2\ojo derecho\angio6prof.tif,train
+health_labeled\20-29\3\ojo izquierdo\angio6superf.tif,train
+health_labeled\50-59\2\ojo izquierdo\angio6prof.tif,train
+health_labeled\50-59\3\ojo derecho\angio6prof.tif,train
+health_labeled\60-69\1\ojo izquierdo\angio6prof.tif,train
+health_labeled\50-59\2\ojo izquierdo\angio6superf.tif,train
+health_labeled\20-29\1\ojo izquierdo\angio6prof.tif,train
+health_labeled\30-39\3\ojo derecho\angio6superf.tif,train
+health_labeled\40-49\3\ojo izquierdo\angio6superf.tif,train
+health_labeled\30-39\3\ojo derecho\angio6prof.tif,train
+health_labeled\20-29\1\ojo derecho\angio6superf.tif,train
+health_labeled\40-49\3\ojo derecho\angio6prof.tif,train
+health_labeled\10-19\1\ojo izquierdo\angio6superf.tif,train
+health_labeled\40-49\2\ojo izquierdo\angio6prof.tif,train
+health_labeled\50-59\3\ojo izquierdo\angio6prof.tif,train
+health_labeled\20-29\2\ojo derecho\angio6superf.tif,train
+health_labeled\60-69\3\ojo derecho\angio6superf.tif,train
+health_labeled\10-19\1\ojo derecho\angio6prof.tif,train
+health_labeled\20-29\3\ojo derecho\angio6prof.tif,train
+health_labeled\30-39\3\ojo izquierdo\angio6prof.tif,train
+health_labeled\60-69\2\ojo derecho\angio6superf.tif,train
+health_labeled\50-59\1\ojo derecho\angio6superf.tif,train
+health_labeled\50-59\2\ojo derecho\angio6prof.tif,train
+health_labeled\50-59\1\ojo derecho\angio6prof.tif,train
+health_labeled\10-19\1\ojo derecho\angio6superf.tif,train
+health_labeled\40-49\2\ojo derecho\angio6prof.tif,train
+health_labeled\50-59\1\ojo izquierdo\angio6prof.tif,train
+health_labeled\30-39\3\ojo izquierdo\angio6superf.tif,train
+health_labeled\40-49\1\ojo izquierdo\angio6prof.tif,train
+health_labeled\50-59\3\ojo izquierdo\angio6superf.tif,train
+health_labeled\10-19\2\ojo izquierdo\angio6prof.tif,train
+health_labeled\40-49\1\ojo izquierdo\angio6superf.tif,train
+health_labeled\10-19\3\ojo derecho\angio6prof.tif,train
+health_labeled\10-19\2\ojo derecho\angio6superf.tif,train
+health_labeled\50-59\3\ojo derecho\angio6superf.tif,train
+health_labeled\10-19\3\ojo izquierdo\angio6prof.tif,train
+health_labeled\40-49\3\ojo izquierdo\angio6prof.tif,train
+health_labeled\50-59\1\ojo izquierdo\angio6superf.tif,train
+health_labeled\40-49\1\ojo derecho\angio6superf.tif,train
+health_labeled\30-39\2\ojo izquierdo\angio6superf.tif,train
+health_labeled\60-69\3\ojo izquierdo\angio6superf.tif,train
+health_labeled\20-29\3\ojo izquierdo\angio6prof.tif,train
+health_labeled\60-69\2\ojo derecho\angio6prof.tif,train
+health_labeled\10-19\3\ojo izquierdo\angio6superf.tif,train
+health_labeled\30-39\1\ojo izquierdo\angio6prof.tif,train
+health_labeled\20-29\2\ojo derecho\angio6prof.tif,train
+health_labeled\60-69\2\ojo izquierdo\angio6prof.tif,train
+health_labeled\10-19\2\ojo izquierdo\angio6superf.tif,train
+health_labeled\30-39\2\ojo derecho\angio6superf.tif,train
+health_labeled\20-29\1\ojo izquierdo\angio6superf.tif,train
+diabetic\paciente55_mm3_prof.jpg,val
+diabetic\paciente54_mm3_prof.jpg,val
+diabetic\paciente56_mm3_superf.jpg,val
+diabetic\paciente50_mm3_prof.jpg,val
+diabetic\paciente22_mm6_prof.jpg,val
+diabetic\paciente27_mm6_superf.jpg,val
+diabetic\paciente67_mm6_prof.jpg,val
+health_labeled\10-19\2\ojo izquierdo\angio3superf.tif,val
+health_labeled\10-19\1\ojo izquierdo\angio3superf.tif,val
+health_labeled\30-39\3\ojo derecho\angio3prof.tif,val
+health_labeled\20-29\3\ojo derecho\angio3prof.tif,val
+health_labeled\30-39\3\ojo izquierdo\angio3prof.tif,val
+health_labeled\50-59\3\ojo derecho\angio3superf.tif,val
+health_labeled\50-59\1\ojo izquierdo\angio3prof.tif,val
+health_labeled\60-69\1\ojo derecho\angio6prof.tif,val
+health_labeled\10-19\2\ojo derecho\angio6prof.tif,val
+health_labeled\60-69\1\ojo derecho\angio6superf.tif,val
+health_labeled\20-29\3\ojo derecho\angio6superf.tif,val
+health_labeled\20-29\1\ojo derecho\angio6prof.tif,val
+health_labeled\60-69\3\ojo izquierdo\angio6prof.tif,val
+health_labeled\60-69\1\ojo izquierdo\angio6superf.tif,val
+diabetic\paciente17_mm3_prof.jpg,test
+diabetic\paciente14_mm3_prof.jpg,test
+diabetic\paciente18_mm3_prof.jpg,test
+diabetic\paciente5_mm3_prof.jpg,test
+diabetic\paciente10_mm3_prof.jpg,test
+diabetic\paciente64_mm3_prof.jpg,test
+diabetic\paciente40_mm3_superf.jpg,test
+diabetic\paciente13_mm6_prof.jpg,test
+diabetic\paciente42_mm6_prof.jpg,test
+diabetic\paciente12_mm6_prof.jpg,test
+diabetic\paciente4_mm6_superf.jpg,test
+diabetic\paciente62_mm6_superf.jpg,test
+diabetic\paciente28_mm6_prof.jpg,test
+diabetic\paciente44_mm6_prof.jpg,test
+health_labeled\10-19\1\ojo derecho\angio3superf.tif,test
+health_labeled\20-29\2\ojo izquierdo\angio3superf.tif,test
+health_labeled\60-69\3\ojo derecho\angio3superf.tif,test
+health_labeled\30-39\1\ojo izquierdo\angio3prof.tif,test
+health_labeled\40-49\2\ojo izquierdo\angio3prof.tif,test
+health_labeled\60-69\2\ojo izquierdo\angio3prof.tif,test
+health_labeled\50-59\2\ojo izquierdo\angio3prof.tif,test
+health_labeled\40-49\1\ojo derecho\angio3prof.tif,test
+health_labeled\30-39\3\ojo izquierdo\angio3superf.tif,test
+health_labeled\60-69\3\ojo derecho\angio3prof.tif,test
+health_labeled\20-29\3\ojo izquierdo\angio3superf.tif,test
+health_labeled\60-69\1\ojo izquierdo\angio3prof.tif,test
+health_labeled\60-69\2\ojo izquierdo\angio3superf.tif,test
+health_labeled\60-69\3\ojo izquierdo\angio3superf.tif,test
+health_labeled\30-39\1\ojo derecho\angio6prof.tif,test
+health_labeled\30-39\1\ojo derecho\angio6superf.tif,test
+health_labeled\40-49\1\ojo derecho\angio6prof.tif,test
+health_labeled\40-49\2\ojo izquierdo\angio6superf.tif,test
+health_labeled\50-59\2\ojo derecho\angio6superf.tif,test
+health_labeled\40-49\3\ojo derecho\angio6superf.tif,test
+health_labeled\10-19\3\ojo derecho\angio6superf.tif,test
+health_labeled\30-39\1\ojo izquierdo\angio6superf.tif,test
+health_labeled\20-29\2\ojo izquierdo\angio6prof.tif,test
+health_labeled\60-69\2\ojo izquierdo\angio6superf.tif,test
+health_labeled\20-29\2\ojo izquierdo\angio6superf.tif,test
+health_labeled\60-69\3\ojo derecho\angio6prof.tif,test
+health_labeled\10-19\1\ojo izquierdo\angio6prof.tif,test
+health_labeled\40-49\2\ojo derecho\angio6superf.tif,test

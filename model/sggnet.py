@@ -62,7 +62,7 @@ class SGGNet(nn.Module):
                 nn.init.constant_(m.weight, 1)
                 nn.init.constant_(m.bias, 0)
 
-    def forward(self, x):
+    def forward(self, x, return_logits=False):
         B, C, H, W = x.shape
 
         initial_feat = self.initial(x)
