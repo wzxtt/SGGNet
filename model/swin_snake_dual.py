@@ -5,8 +5,9 @@ import math
 
 
 class WindowAttention(nn.Module):
-    def __init__(self, dim, window_size, num_heads):
+    def __init__(self, dim, window_size, num_heads, use_v2=True):
         super().__init__()
+        self.use_v2 = use_v2
         self.dim = dim
         self.window_size = window_size
         self.num_heads = num_heads
@@ -40,11 +41,13 @@ class WindowAttention(nn.Module):
         qkv = self.qkv(x).reshape(B_, N, 3, self.num_heads, self.head_dim).permute(2, 0, 3, 1, 4)
         q, k, v = qkv.unbind(0)
 
-        q_norm = F.normalize(q, dim=-1)
-        k_norm = F.normalize(k, dim=-1)
-
-        logit_scale = torch.clamp(self.logit_scale, max=math.log(1.0 / 0.01))
-        attn = (q_norm @ k_norm.transpose(-2, -1)) * logit_scale.exp()
+        if self.use_v2:
+            q_norm = F.normalize(q, dim=-1)
+            k_norm = F.normalize(k, dim=-1)
+            logit_scale = torch.clamp(self.logit_scale, max=math.log(1.0 / 0.01))
+            attn = (q_norm @ k_norm.transpose(-2, -1)) * logit_scale.exp()
+        else:
+            attn = (q @ k.transpose(-2, -1)) * self.scale
 
         relative_position_bias = self.relative_position_bias_table[
             self.relative_position_index.view(-1)].view(
@@ -79,8 +82,9 @@ def window_reverse(windows, window_size, H, W):
 
 
 class SwinTransformerV2Block(nn.Module):
-    def __init__(self, dim, num_heads, window_size=7, shift_size=0, mlp_ratio=2.0):
+    def __init__(self, dim, num_heads, window_size=7, shift_size=0, mlp_ratio=2.0, use_v2=True, revised_norm=True):
         super().__init__()
+        self.revised_norm = revised_norm
         self.dim = dim
         self.num_heads = num_heads
         self.window_size = window_size
@@ -88,7 +92,7 @@ class SwinTransformerV2Block(nn.Module):
         self.mlp_ratio = mlp_ratio
 
         self.norm1 = nn.LayerNorm(dim)
-        self.attn = WindowAttention(dim, window_size, num_heads)
+        self.attn = WindowAttention(dim, window_size, num_heads, use_v2=use_v2)
 
         self.norm2 = nn.LayerNorm(dim)
         mlp_hidden = int(dim * mlp_ratio)
@@ -127,7 +131,8 @@ class SwinTransformerV2Block(nn.Module):
         assert L == H * W
 
         shortcut = x
-        x = self.norm1(x)
+        if self.revised_norm:
+            x = self.norm1(x)
         x = x.view(B, H, W, C)
 
         if self.shift_size > 0:
@@ -150,7 +155,11 @@ class SwinTransformerV2Block(nn.Module):
 
         x = x.view(B, H * W, C)
         x = shortcut + x
-        x = x + self.mlp(self.norm2(x))
+        if self.revised_norm:
+            x = x + self.mlp(self.norm2(x))
+        else:
+            x = self.norm1(x)
+            x = x + self.mlp(self.norm2(x))
 
         return x
 
@@ -190,21 +199,42 @@ class PatchMerging(nn.Module):
         return x
 
 
+class ConvBlock(nn.Module):
+    def __init__(self, in_channels, out_channels):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Conv2d(in_channels, out_channels, 3, padding=1, bias=False),
+            nn.BatchNorm2d(out_channels), nn.ReLU(inplace=True),
+            nn.Conv2d(out_channels, out_channels, 3, padding=1, bias=False),
+            nn.BatchNorm2d(out_channels), nn.ReLU(inplace=True))
+
+    def forward(self, x):
+        return self.net(x)
+
+
 class SwinSnakeDual(nn.Module):
-    def __init__(self, in_channels, out_channels, num_heads=4, window_size=7):
+    def __init__(self, in_channels, out_channels, num_heads=4, window_size=7,
+                 use_dscg=True, use_avgpool=True, use_v2=True, revised_norm=True):
         super().__init__()
         self.in_channels = in_channels
         self.out_channels = out_channels
         self.window_size = window_size
+        self.use_avgpool = use_avgpool
 
-        self.dscg = DSCGBlock(in_channels, out_channels)
-        self.pool = nn.AvgPool2d(2, stride=2)
+        self.dscg = DSCGBlock(in_channels, out_channels) if use_dscg else ConvBlock(in_channels, out_channels)
+        if use_avgpool:
+            self.pool = nn.AvgPool2d(2, stride=2)
+        else:
+            self.pool = nn.Sequential(
+                nn.Conv2d(out_channels, out_channels, 3, stride=2, padding=1, bias=False),
+                nn.BatchNorm2d(out_channels), nn.ReLU(inplace=True))
 
         self.swin_block1 = SwinTransformerV2Block(
-            dim=in_channels, num_heads=num_heads, window_size=window_size, shift_size=0)
+            dim=in_channels, num_heads=num_heads, window_size=window_size, shift_size=0,
+            use_v2=use_v2, revised_norm=revised_norm)
         self.swin_block2 = SwinTransformerV2Block(
             dim=in_channels, num_heads=num_heads, window_size=window_size,
-            shift_size=window_size // 2)
+            shift_size=window_size // 2, use_v2=use_v2, revised_norm=revised_norm)
         self.norm = nn.LayerNorm(in_channels)
         self.patch_merge = PatchMerging(in_channels)
 

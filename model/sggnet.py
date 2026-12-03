@@ -4,7 +4,7 @@ import torch.nn.functional as F
 
 from .dscg import DSCG
 from .grfb import GRFB
-from .swin_snake_dual import SwinSnakeDual
+from .swin_snake_dual import SwinSnakeDual, ConvBlock
 
 
 class ConvBnReLU(nn.Module):
@@ -21,7 +21,8 @@ class ConvBnReLU(nn.Module):
 
 
 class SGGNet(nn.Module):
-    def __init__(self, in_channels=3, num_classes=1, base_channels=52):
+    def __init__(self, in_channels=3, num_classes=1, base_channels=52,
+                 use_dscg=True, use_grfb=True, use_v2=True, revised_norm=True, use_avgpool=True):
         super().__init__()
 
         self.initial = nn.Sequential(
@@ -33,23 +34,27 @@ class SGGNet(nn.Module):
             nn.ReLU(inplace=True),
         )
 
-        self.encoder1 = SwinSnakeDual(base_channels, base_channels * 2)
-        self.grfb1 = GRFB(base_channels * 2, base_channels * 2)
+        flags = dict(use_dscg=use_dscg, use_avgpool=use_avgpool, use_v2=use_v2, revised_norm=revised_norm)
+        self.encoder1 = SwinSnakeDual(base_channels, base_channels * 2, **flags)
+        self.grfb1 = GRFB(base_channels * 2, base_channels * 2) if use_grfb else nn.Identity()
 
-        self.encoder2 = SwinSnakeDual(base_channels * 2, base_channels * 4)
-        self.grfb2 = GRFB(base_channels * 4, base_channels * 4)
+        self.encoder2 = SwinSnakeDual(base_channels * 2, base_channels * 4, **flags)
+        self.grfb2 = GRFB(base_channels * 4, base_channels * 4) if use_grfb else nn.Identity()
 
-        self.encoder3 = SwinSnakeDual(base_channels * 4, base_channels * 8)
-        self.grfb3 = GRFB(base_channels * 8, base_channels * 8)
+        self.encoder3 = SwinSnakeDual(base_channels * 4, base_channels * 8, **flags)
+        self.grfb3 = GRFB(base_channels * 8, base_channels * 8) if use_grfb else nn.Identity()
 
         self.upsample3 = nn.Upsample(scale_factor=2, mode='bilinear', align_corners=True)
-        self.decoder3_conv = DSCG(base_channels * 8 + base_channels * 4, base_channels * 4)
+        self.decoder3_conv = (DSCG(base_channels * 8 + base_channels * 4, base_channels * 4)
+                              if use_dscg else ConvBlock(base_channels * 8 + base_channels * 4, base_channels * 4))
 
         self.upsample2 = nn.Upsample(scale_factor=2, mode='bilinear', align_corners=True)
-        self.decoder2_conv = DSCG(base_channels * 4 + base_channels * 2, base_channels * 2)
+        self.decoder2_conv = (DSCG(base_channels * 4 + base_channels * 2, base_channels * 2)
+                              if use_dscg else ConvBlock(base_channels * 4 + base_channels * 2, base_channels * 2))
 
         self.upsample1 = nn.Upsample(scale_factor=2, mode='bilinear', align_corners=True)
-        self.decoder1_conv = DSCG(base_channels * 2 + base_channels, base_channels)
+        self.decoder1_conv = (DSCG(base_channels * 2 + base_channels, base_channels)
+                              if use_dscg else ConvBlock(base_channels * 2 + base_channels, base_channels))
 
         self.final_conv = nn.Conv2d(base_channels, num_classes, 1)
         self._init_weights()
@@ -84,5 +89,6 @@ class SGGNet(nn.Module):
         d1 = self.decoder1_conv(d1)
 
         out = self.final_conv(d1)
-        out = torch.sigmoid(out)
-        return out
+        if return_logits:
+            return out
+        return torch.sigmoid(out)
