@@ -39,9 +39,11 @@ python reproduce/octa500/train_ablation.py --variant full --fov 3M --seed 42 --e
 
 ## Re-run output
 
-`rerun_3M_full_seed42_per_image.csv` is the per-image Dice, Jaccard and HD of the full
-model on the 3M test split (seed 42) from an independent re-run of this code. Test Dice
-was 97.54% and Jaccard 95.29%, within one percentage point of the values reported in
-Table 4 (97.96% and 96.07%). The HD used by this script is the directed (maximum)
-Hausdorff distance, which is more sensitive to isolated false-positive pixels than the
-HD95 summary and is therefore not directly comparable to the HD column of Table 4.
+`rerun_3M_full_seed42_per_image.csv` is the per-image output of an early single-seed
+re-run. The final five-seed re-runs for both subsets, together with the trained
+weights and test-set masks, are described in `OCTA500_weights_README.md` and in
+release v1.2.0. Across five seeds the test Dice is 97.39 +/- 0.33% (3M) and
+88.98 +/- 1.58% (6M), and Jaccard 95.02 +/- 0.58% and 82.72 +/- 1.81%. The HD in
+these scripts is the directed (maximum) Hausdorff distance, which is more sensitive
+to isolated false-positive pixels than the HD95 summary and is therefore not
+directly comparable to the HD column of Table 4.
